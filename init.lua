@@ -124,6 +124,8 @@ function obj:loadConfig()
 			input = copyKnown(known.input),
 		},
 	}
+	-- An unparsable file is only replaced when the editor saves.
+	self._keepFile = parseFailed
 	if parseFailed then
 		self.log.w(
 			"Config file at "
@@ -138,6 +140,7 @@ function obj:loadConfig()
 end
 
 function obj:saveConfig()
+	if self._keepFile then return end
 	local dir = string.match(self.configPath, "^(.*)/[^/]+$")
 	if dir then hs.fs.mkdir(dir) end
 	local ok = hs.json.write(self._config, self.configPath, true, true)
@@ -534,6 +537,7 @@ function obj:openEditor()
 			self._config.inputPriority = body.inputPriority
 			self:forgetDevices("output", body.forgetOutput)
 			self:forgetDevices("input", body.forgetInput)
+			self._keepFile = false
 			self:saveConfig()
 			self:selectBestDevice("output")
 			self:selectBestDevice("input")
