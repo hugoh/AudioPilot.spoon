@@ -246,6 +246,33 @@ describe("AudioPilot", function()
 				assert.are.equal(0, writeCount)
 			end)
 
+			it("does not overwrite the file when devices are remembered", function()
+				local writeCount = 0
+				hs.json.write = function()
+					writeCount = writeCount + 1
+					return true
+				end
+				AudioPilot:loadConfig()
+				AudioPilot:mergeBluetoothDevices("{}")
+				AudioPilot:saveConfig()
+				assert.are.equal(0, writeCount)
+			end)
+
+			it("is replaced when the editor saves", function()
+				local writeCount = 0
+				hs.json.write = function()
+					writeCount = writeCount + 1
+					return true
+				end
+				AudioPilot:loadConfig()
+				AudioPilot._menu = hs.menubar.new()
+				AudioPilot:openEditor()
+				hs.webview._lastController._callback({
+					body = { action = "save", outputPriority = {}, inputPriority = {} },
+				})
+				assert.are.equal(1, writeCount)
+			end)
+
 			it("still leaves an in-memory default config usable", function()
 				AudioPilot:loadConfig()
 				assert.is.table(AudioPilot._config)
