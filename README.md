@@ -1,5 +1,10 @@
 # AudioPilot Spoon
 
+> [!IMPORTANT]
+> [Hammerspoon 2](https://github.com/Hammerspoon/Hammerspoon2) has been released.
+> This Spoon is for Hammerspoon 1 and is no longer maintained.
+> Use [AudioPilot.spoon2](https://github.com/hugoh/AudioPilot.spoon2) instead.
+
 [![MIT License](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 [![Hammerspoon Spoon](https://img.shields.io/badge/Hammerspoon-Spoon-FFA500.svg)](https://audiopilot-spoon.larve.net/)
 [![Documentation](https://img.shields.io/badge/docs-GitHub%20Pages-blue)](https://audiopilot-spoon.larve.net/)
